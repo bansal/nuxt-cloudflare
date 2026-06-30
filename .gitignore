@@ -1,10 +1,13 @@
-# Nuxt dev/build outputs
+# Vite / Cloudflare build outputs
+dist
 .output
 .data
 .nuxt
 .nitro
 .cache
-dist
+src/app/typed-router.d.ts
+auto-imports.d.ts
+components.d.ts
 
 # Node dependencies
 node_modules
@@ -22,3 +25,7 @@ logs
 .env
 .env.*
 !.env.example
+
+# Cloudflare
+.wrangler
+.dev.vars*

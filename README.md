@@ -1,75 +1,43 @@
-# Nuxt Minimal Starter
+# Vue SPA + Hono Worker (Cloudflare Sandbox)
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Full-stack app using the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/): Vue SPA with Nuxt-like file routing and a Hono Worker backend with Sandbox SDK bindings.
 
 ## Setup
 
-Make sure to install dependencies:
-
 ```bash
-# npm
-npm install
-
-# pnpm
 pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
 ```
 
-## Development Server
+Docker must be running for local Sandbox development.
 
-Start the development server on `http://localhost:3000`:
+## Development
 
 ```bash
-# npm
-npm run dev
-
-# pnpm
 pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
-
-Build the application for production:
+## Build & deploy
 
 ```bash
-# npm
-npm run build
-
-# pnpm
 pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
 pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
+pnpm deploy
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+## Project structure
+
+```
+src/
+  app/
+    pages/          # file-based routes (like Nuxt pages/)
+      index.vue     # /
+      about.vue     # /about
+    layouts/
+      default.vue   # shared layout
+    App.vue
+    main.ts
+  server/
+    index.ts        # Hono API + Sandbox export
+```
+
+Routes are auto-generated from `src/app/pages/` via [unplugin-vue-router](https://github.com/posva/unplugin-vue-router).

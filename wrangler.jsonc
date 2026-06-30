@@ -1,26 +1,21 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "nuxt-cloudflare",
+  "name": "vue-cloudflare",
   "compatibility_date": "2025-07-15",
   "compatibility_flags": ["nodejs_compat"],
-
-  // Built by `nuxt build` (Nitro `cloudflare_module` preset).
-  "main": ".output/server/index.mjs",
+  "main": "./src/server/index.ts",
   "assets": {
-    "binding": "ASSETS",
-    "directory": ".output/public"
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
   },
-
   "observability": {
     "enabled": true
   },
-
-  // Cloudflare Sandbox SDK: container + Durable Object + migration.
   "containers": [
     {
       "class_name": "Sandbox",
       "image": "./Dockerfile",
-      "instance_type": "standard",
+      "instance_type": "standard-1",
       "max_instances": 1
     }
   ],
